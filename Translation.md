@@ -1,53 +1,26 @@
-### Contributing Translations
+# Contributing Translations
+For translation, I am using [Crowdin](https://crowdin.com/project/florid) which allows translators to see, edit and proof read translations easily. 
 
-We use `easy_localization` for internationalization. Contributing translations is easy and highly appreciated!
+## Adding a New Language
 
-#### Adding a New Language
-
-1. **Create a translation file:**
-   - Navigate to `assets/translations/`
-   - Create a new JSON file named with the language code (e.g., `fr.json` for French, `de.json` for German)
-   - Copy the structure from `en.json`
-
-2. **Translate all keys:**
-
-   ```json
-   {
-     "app_name": "Florid",
-     "welcome": "Your translation here",
-     "search": "Your translation here",
-     ...
-   }
-   ```
-
-3. **Update main.dart:**
-   Add your locale to the supported locales list:
-
-   ```dart
-   EasyLocalization(
-     supportedLocales: const [
-       Locale('en'),
-       Locale('es'),
-       Locale('fr'),  // Your new language
-     ],
-     // ...
-   )
-   ```
-
-4. **Test your translations:**
-   - Change your device language to the new language
-   - Launch the app and verify all strings appear correctly
-   - Check that text fits in UI elements (some languages use longer words)
-
-#### Improving Existing Translations
-
-1. Open the relevant JSON file in `assets/translations/`
-2. Update the translation values
-3. Ensure translations are:
-   - **Accurate** and contextually appropriate
-   - **Natural** in the target language
-   - **Consistent** with app terminology
-4. Test the changes in the app
+1. Head over to [Crowdin](https://crowdin.com/project/florid) and create an account
+2. Translate the language of your choice
+3. [Fork Florid](https://github.com/Nandanrmenon/florid/fork) and create a new branch `<lang-name>`
+4. After translation, download the `<lang-name>.arb` file and move it inside `/florid/lib/l10n/`.
+5. Modify `/florid/lib/l10n/app_localizations.dart`
+```dart
+static const List<Locale> supportedLocales = <Locale>[
+    Locale('cs'),
+    Locale('de'),
+    Locale('en'),
+    Locale('zh'),
+    Locale('zh', 'CN'),
+    // Add your language. Replace <lang-name> with your language code
+    Locale('<lang-name>'),
+  ];
+```
+6. Commit, push and pull request.
+7. Wait for approval
 
 #### Translation Guidelines
 
@@ -57,5 +30,3 @@ We use `easy_localization` for internationalization. Contributing translations i
 - **Test thoroughly** - Verify translations in the actual UI
 - **Be concise** - Mobile UIs have limited space
 - **Use native conventions** - Follow target language conventions for dates, numbers, etc.
-
-See [LOCALIZATION.md](LOCALIZATION.md) for detailed localization documentation.
